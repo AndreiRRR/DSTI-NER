@@ -1,0 +1,13 @@
+
+
+distilbert-ner-grocery/
+
+# --- Add future model folders below ---
+# For example, if you train an ALBERT model:
+# albert-ner-grocery/
+
+__pycache__/
+*.pyc
+
+.ipynb_checkpoints/
+
