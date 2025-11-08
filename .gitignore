@@ -1,6 +1,7 @@
 
 
 distilbert-ner-grocery/
+distilbert-ner-grocery-best/
 
 # --- Add future model folders below ---
 # For example, if you train an ALBERT model:
