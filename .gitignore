@@ -2,6 +2,10 @@
 
 distilbert-ner-grocery/
 distilbert-ner-grocery-best/
+albert_v2_hps/
+abert-ner-grocery-best/
+deberta_v3_hps/
+deberta-ner-grocery-best/
 
 # --- Add future model folders below ---
 # For example, if you train an ALBERT model:
