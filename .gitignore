@@ -6,6 +6,7 @@ albert_v2_hps/
 abert-ner-grocery-best/
 deberta_v3_hps/
 deberta-ner-grocery-best/
+deberta-v3-small-ner-grocery-dsti/
 
 # --- Add future model folders below ---
 # For example, if you train an ALBERT model:
