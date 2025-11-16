@@ -2,9 +2,14 @@
 
 distilbert-ner-grocery/
 distilbert-ner-grocery-best/
+distilbert-base-ner-grocery/
+distilbert-base-ner-grocery-best/
 albert_v2_hps/
 abert-ner-grocery-best/
-deberta_v3_hps/
+deberta_ner_hps/
+deberta_v3_small_hps/
+deberta-base-ner-grocery-best/
+deberta-base-ner-hps/
 deberta-ner-grocery-best/
 deberta-v3-small-ner-grocery-dsti/
 
@@ -17,3 +22,4 @@ __pycache__/
 
 .ipynb_checkpoints/
 
+/deberta-v3-small-ner-grocery-dsti

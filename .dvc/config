@@ -1,0 +1,4 @@
+[core]
+    remote = dl_dsti
+['remote "dl_dsti"']
+    url = s3://dsti-raaja-snd/Deep-Learning
