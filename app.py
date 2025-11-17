@@ -16,7 +16,7 @@ import torch
 
 # --- Configuration ---
 
-MODEL_PATH = "./deberta-v3-small-ner-grocery-dsti"
+MODEL_PATH = "./models/ner_deberta_model"
 
 # ---
 
