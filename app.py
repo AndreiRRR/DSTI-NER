@@ -2,12 +2,12 @@
 #
 # Web Application : NER Grocery
 #                   DSTI, Deep Learning Project, October 2025
-#                   Author : Andrei Roumiantsev
 #
 #                   The app performs groceries classification using
 #                   pretrained DL model. 
 #
 ##############################################################################
+
 
 import streamlit as st
 import pandas as pd
