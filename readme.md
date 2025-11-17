@@ -34,10 +34,9 @@ Software requirements:
 - The model is stored in S3 for Data versioning using DVC. The DVC should be given access to pull the model for using it.
     Use the following commands from Anaconda prompt. Access Key and Secret access key will be provided upon request.
     ```bash
-    dvc remote modify --local model_storage access_key_id 'Key to be given'
-    dvc remote modify --local model_storage secret_access_key 'Key to be given'
+    dvc remote modify --local dl_dsti access_key_id 'Key to be given'
+    dvc remote modify --local dl_dsti secret_access_key 'Key to be given'
     ```
-  (Note: Please choose the name of your choice in place of 'model_storage')
 - Run the following command to pull the model from s3 bucket.
     ```bash
     dvc pull
