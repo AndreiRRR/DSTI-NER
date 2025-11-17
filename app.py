@@ -8,7 +8,6 @@
 #
 ##############################################################################
 
-
 import streamlit as st
 import pandas as pd
 import json
@@ -16,7 +15,9 @@ from transformers import AutoModelForTokenClassification, AutoTokenizer
 import torch
 
 # --- Configuration ---
+
 MODEL_PATH = "./deberta-v3-small-ner-grocery-dsti"
+
 # ---
 
 # try:
