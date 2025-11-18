@@ -15,19 +15,9 @@ from transformers import AutoModelForTokenClassification, AutoTokenizer
 import torch
 
 # --- Configuration ---
-
 MODEL_PATH = "./models/ner_deberta_model"
-
-# ---
 # ---
 
-# try:
-#     # 2. Load the colors from the JSON file
-#     with open('colors.json', 'r') as f:
-#         LABEL_COLORS = json.load(f)
-# except FileNotFoundError as e:
-#     st.error("Error **{}**".format(e))
-        
 
 # Define a color scheme for your common NER labels
 LABEL_COLORS = {
@@ -75,16 +65,16 @@ LABEL_TO_CATEGORY = {
     "LABEL_3":  "Cereals, Grains",
     "LABEL_4":  "Dietary Restrictions, Health, Allergens",
     "LABEL_5":  "Frozen Desserts",
-    "LABEL_6":  "PREPARED MEAL",
-    "LABEL_7":  "FRUITS & VEGETABLES",
+    "LABEL_6":  "Prepared Meal",
+    "LABEL_7":  "Fruits & Vegetables",
     "LABEL_8":  "Grains, Cereal ", 
     "LABEL_9":  "Hot Drinks, Chilled Drinks ",
     "LABEL_10": "Lactose, Diary, Eggs, Cheese, Yoghurt ",
     "LABEL_11": "Meal Kits",
-    "LABEL_12": "MEAT, FISH, SEAFOOD",
+    "LABEL_12": "Meat, Fish, Seafoods",
     "LABEL_13": "Rice Pasta and Pulses",
     "LABEL_14": "Snacks, Pastries, Treats, Deserts",
-    "LABEL_15": "SPICIES"
+    "LABEL_15": "Spices"
 }
 
 def get_html_colored_text(tokens_with_labels):
@@ -170,6 +160,96 @@ def get_html_colored_text(tokens_with_labels):
     # Wrap in a paragraph with style
     return f'<p style="font-size: 1.5em; line-height: 1.5;">{final_html}</p>'
 
+# app.py
+
+def group_entities_by_category(ner_results, label_to_category):
+    """Groups extracted tokens into a dictionary based on their category name."""
+    
+    grouped_entities = {}
+    
+    current_entity = ""
+    current_category = None
+    
+    for token, label in ner_results:
+        # 1. Clean up the token (remove SentencePiece prefix)
+        clean_token = token.replace(' ', '').replace('▁', '')
+        
+        # 2. Get the human-readable category name
+        category_name = label_to_category.get(label)
+        
+        # Check if the token is an entity (not 'O')
+        if category_name and category_name != "Outside (O)": # Assuming you map 'LABEL_33' to 'Outside (O)'
+            
+            # Use the base category name for grouping (e.g., strip (B/I) if you used it)
+            #base_category = category_name.split(' ')[0]
+            base_category = category_name
+
+            # Determine if this token starts a new entity sequence
+            # We assume B-labels start the sequence, or if the current category changes
+            if 'B-' in label or not current_category or current_category != base_category:
+                
+                # Finalize the previous entity if one was being built
+                if current_entity and current_category:
+                    if current_category not in grouped_entities:
+                        grouped_entities[current_category] = []
+                    grouped_entities[current_category].append(current_entity.strip())
+                
+                # Start a new entity
+                current_entity = clean_token
+                current_category = base_category
+            else:
+                # Continue the current entity
+                # Check for space: If token starts with space/underscore, add space before appending
+                prefix = ' ' if token.startswith((' ', '▁')) and current_entity else ''
+                current_entity += prefix + clean_token
+        
+        else:
+            # If the current token is not an entity, finalize the previous one
+            if current_entity and current_category:
+                if current_category not in grouped_entities:
+                    grouped_entities[current_category] = []
+                grouped_entities[current_category].append(current_entity.strip())
+            current_entity = ""
+            current_category = None
+
+    # Finalize the very last entity after the loop ends
+    if current_entity and current_category:
+        if current_category not in grouped_entities:
+            grouped_entities[current_category] = []
+        grouped_entities[current_category].append(current_entity.strip())
+        
+    return grouped_entities
+
+
+def generate_summary_table_html(grouped_entities):
+    """Generates a two-column table listing Category Name and the found Entities in that category."""
+    
+    # Only proceed if we have found entities
+    if not grouped_entities:
+        return "<p>No named entities found for summary table.</p>"
+
+    # 1. Define HTML styles and start the table
+    html_start = "<table><tbody>"
+    
+    html_row = ""
+    # 2. Iterate through the grouped entities and create one row per category
+    for category, entities_list in grouped_entities.items():
+        # Ensure we only show categories that actually have entities (implicit check based on the dict keys)
+        
+        # Join the list of entities into a single string with a comma and space separator, 
+        # but ensure they are not separated by <br> as in the previous single-row table.
+        entities_text = ", ".join(entities_list)
+        
+        # Create the table row (<tr>)
+        row = f'<tr><th>{category}</th><td>{entities_text}</td></tr>\n'        
+        html_row += row
+        
+    # 3. Close the table structure
+    html = html_start + html_row + "</tbody></table>"
+    
+    return html
+    
+
 
 # Function to load the model (cached for efficiency)
 @st.cache_resource
@@ -184,7 +264,7 @@ def load_model():
     
     return tokenizer, model
 
-# app.py
+
 
 # Generates an HTML table showing the label, category, and color   
 def generate_legend_html():
@@ -389,13 +469,26 @@ if st.button("Run NER"):
             if ner_results:
                 
                 # st.subheader("Visualized Entities")
-        
-                # Call the new function to generate the colored HTML
+
+                # Call the new function to generate the list of entities by category
+                # Group the results using the new function
+                grouped_entities = group_entities_by_category(ner_results, LABEL_TO_CATEGORY)
+            
+                # --- DISPLAY SUMMARY TABLE ---
+                st.subheader("Summarized Entities by Category 📝")
+                summary_html = generate_summary_table_html(grouped_entities)
+                st.markdown(summary_html, unsafe_allow_html=True)
+                #st.code(summary_html, language="html")
+                st.divider()
+                
+                # --- DISPLAY COLORED AND TAGGED INPUT TEXT ---
+                st.subheader("Text Tagged Text by Category 📝")
+                st.divider()
+                
                 colored_html = get_html_colored_text(ner_results)
                 
                 # Display the HTML in Streamlit
                 st.markdown(colored_html, unsafe_allow_html=True) 
-                
                 st.divider()
                 
                 # --- LEGEND SECTION ---
@@ -403,9 +496,8 @@ if st.button("Run NER"):
                 
                 # Use the global dictionaries to generate the HTML
                 legend_html = generate_legend_html()
-                st.markdown(legend_html, unsafe_allow_html=True) 
-                
-                st.divider() # Separate the legend from the main output
+                st.markdown(legend_html, unsafe_allow_html=True)               
+                st.divider() 
                 # --------------------------
 
                 
