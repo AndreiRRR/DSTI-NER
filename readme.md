@@ -49,11 +49,19 @@ Software requirements:
 ## Usage:
 
 ### Step 1:
-- Enter the Desiered text in the text box and click on Run NER
+- Enter the Desiered text in the text box and click on Run NER.
 
     <img src="img/1.png" alt="Step 1" width="500">
 
+### Step 2:
+- The model runs and tags the words specific to Grocery, Food and world cusine.
 
+    <img src="img/2.png" alt="Step 2" width="500">
+
+### Step 3:
+- A separate section for the words being identified by the model.
+
+    <img src="img/3.png" alt="Step 3" width="500">
     
 ## Authors
 

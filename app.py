@@ -58,7 +58,6 @@ LABEL_COLORS = {
 }
 
 # Define NER labels and categories
-# Define NER labels and categories
 LABEL_TO_CATEGORY = {
     "LABEL_0":  "Alcoholic drinks",
     "LABEL_1":  "Baking, Cooking",
@@ -500,7 +499,7 @@ if st.button("Run NER"):
                 st.divider()
                 
                 # --- DISPLAY COLORED AND TAGGED INPUT TEXT ---
-                st.subheader("Text Tagged Text by Category 📝")
+                st.subheader("Text Tagged by Category 📝")
                 st.divider()
                 
                 colored_html = get_html_colored_text(ner_results)
