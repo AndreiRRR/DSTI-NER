@@ -41,6 +41,19 @@ Software requirements:
     ```bash
     dvc pull
     ```
+- To run the web application, navigate to the project root directory where you can find **app.py** file and run the following command.
+    ```bash
+    streamlit run app.py
+    ```
+
+## Usage:
+
+### Step 1:
+- Enter the Desiered text in the text box and click on Run NER
+
+    <img src="img/1.png" alt="Step 1" width="500">
+
+
     
 ## Authors
 

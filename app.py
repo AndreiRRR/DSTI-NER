@@ -58,6 +58,7 @@ LABEL_COLORS = {
 }
 
 # Define NER labels and categories
+# Define NER labels and categories
 LABEL_TO_CATEGORY = {
     "LABEL_0":  "Alcoholic drinks",
     "LABEL_1":  "Baking, Cooking",
@@ -74,7 +75,24 @@ LABEL_TO_CATEGORY = {
     "LABEL_12": "Meat, Fish, Seafoods",
     "LABEL_13": "Rice Pasta and Pulses",
     "LABEL_14": "Snacks, Pastries, Treats, Deserts",
-    "LABEL_15": "Spices"
+    "LABEL_15": "Spices",
+    "LABEL_16": "World cuisine",
+    "LABEL_17": "Alcoholic drinks",
+    "LABEL_18": "Baking, Cooking",
+    "LABEL_19": "Breads",
+    "LABEL_20": "Cereals, Grains",
+    "LABEL_21": "Dietary Restrictions, Health, Allergens",
+    "LABEL_22": "Frozen Desserts",
+    "LABEL_23": "Prepared Meal",
+    "LABEL_24": "Fruits & Vegetables",
+    "LABEL_25": "Grains, Cereal ",
+    "LABEL_26": "Hot Drinks, Chilled Drinks ",
+    "LABEL_27": "Lactose, Diary, Eggs, Cheese, Yoghurt ",
+    "LABEL_28": "Meal Kits",
+    "LABEL_29": "Meat, Fish, Seafoods",
+    "LABEL_30": "Snacks, Pastries, Treats, Deserts",
+    "LABEL_31": "Spices",
+    "LABEL_32": "World cuisine"
 }
 
 def get_html_colored_text(tokens_with_labels):
