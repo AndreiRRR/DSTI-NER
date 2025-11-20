@@ -1,6 +1,0 @@
-outs:
-- md5: 6bccf8ddc0e9a7f650f721248c432c07.dir
-  size: 576465649
-  nfiles: 8
-  hash: md5
-  path: deberta-v3-small-ner-grocery-dsti

@@ -32,3 +32,6 @@ sentencepiece==0.2.1
 
 # --- DVC
 dvc[s3]
+
+# --- Streamlit
+streamlit
